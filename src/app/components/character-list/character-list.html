@@ -1,0 +1,35 @@
+<mat-toolbar color="primary">
+  <span>🛸 Rick & Morty Characters</span>
+</mat-toolbar>
+
+<div class="container">
+  @if (loading()) {
+    <div class="spinner-container">
+      <mat-spinner />
+    </div>
+  } @else {
+    <div class="grid">
+      @for (character of characters(); track character.id) {
+        <mat-card class="character-card" (click)="goToDetail(character.id)">
+          <img mat-card-image [src]="character.image" [alt]="character.name" />
+          <mat-card-content>
+            <h3>{{ character.name }}</h3>
+            <p>
+              <span class="status-dot" [style.background]="getStatusColor(character.status)"></span>
+              {{ character.status }} — {{ character.species }}
+            </p>
+            <p class="location">📍 {{ character.location.name }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalCount()"
+      [pageSize]="pageSize"
+      [pageIndex]="currentPage() - 1"
+      (page)="onPageChange($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  }
+</div>

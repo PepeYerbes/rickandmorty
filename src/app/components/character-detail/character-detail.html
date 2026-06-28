@@ -1,0 +1,72 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="goBack()">
+    <span>←</span>
+  </button>
+  <span>{{ character()?.name || 'Cargando...' }}</span>
+</mat-toolbar>
+
+<div class="container">
+  @if (loading()) {
+    <div class="spinner-container">
+      <mat-spinner />
+    </div>
+  }
+
+  @if (character(); as char) {
+    <div class="detail-layout">
+
+      <div class="left-panel">
+        <img [src]="char.image" [alt]="char.name" class="character-img" />
+
+        <mat-card class="info-card">
+          <mat-card-content>
+            <h2>{{ char.name }}</h2>
+            <p>
+              <span class="status-dot" [style.background]="getStatusColor(char.status)"></span>
+              <strong>{{ char.status }}</strong> — {{ char.species }}
+            </p>
+            @if (char.type) {
+              <p><strong>Tipo:</strong> {{ char.type }}</p>
+            }
+            <p><strong>Género:</strong> {{ char.gender }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="right-panel">
+
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>🌍 Origen</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ char.origin.name }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>📍 Ubicación actual</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ char.location.name }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>🎬 Episodios ({{ episodeCount() }})</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="episodes-grid">
+              @for (ep of char.episode; track ep) {
+                <mat-chip>EP {{ getEpisodeNumber(ep) }}</mat-chip>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+    </div>
+  }
+</div>
